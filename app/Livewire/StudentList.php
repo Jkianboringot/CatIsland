@@ -45,39 +45,29 @@ class StudentList extends Component
         }
     }
 
-    public function confirmDelete($id)
-    {
-        $this->deleteId = $id;
-    }
 
-    public function deleteStudent()
+    public function deleteStudent($id)
     {
-        if ($this->deleteId) {
-            $student = Student::find($this->deleteId);
-            
-            if ($student) {
-                $student->delete();
-                session()->flash('success', 'Student deleted successfully!');
-            }
-            
-            $this->deleteId = null;
-        }
+        $student = Student::find($id);
+
+        $student->delete();
+        session()->flash('success', 'Student deleted successfully!');
     }
 
     public function render()
     {
         $students = Student::with(['user', 'room'])
-            ->when($this->search, function($query) {
+            ->when($this->search, function ($query) {
                 $query->where('full_name', 'like', '%' . $this->search . '%')
-                      ->orWhere('contact_number', 'like', '%' . $this->search . '%')
-                      ->orWhereHas('user', function($q) {
-                          $q->where('email', 'like', '%' . $this->search . '%');
-                      });
+                    ->orWhere('contact_number', 'like', '%' . $this->search . '%')
+                    ->orWhereHas('user', function ($q) {
+                        $q->where('email', 'like', '%' . $this->search . '%');
+                    });
             })
-            ->when($this->roomFilter, function($query) {
+            ->when($this->roomFilter, function ($query) {
                 $query->where('room_id', $this->roomFilter);
             })
-            ->when($this->statusFilter, function($query) {
+            ->when($this->statusFilter, function ($query) {
                 $query->where('status', $this->statusFilter);
             })
             ->orderBy($this->sortBy, $this->sortDirection)
