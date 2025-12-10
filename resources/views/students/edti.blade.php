@@ -5,5 +5,6 @@
         </h2>
     </x-slot>
 
-    @livewire('student-form', ['student' => $student])
+        @livewire('student-edit-form', ['student' => $student])
+
 </x-app-layout>

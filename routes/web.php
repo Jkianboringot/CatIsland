@@ -5,6 +5,9 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ApplicationController;
 use App\Livewire\Dashboard;
+use App\Livewire\StudentCreateForm;
+use App\Livewire\StudentEditForm;
+use App\Livewire\StudentList;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -12,7 +15,7 @@ Route::get('/', function () {
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
     // Dashboard
-    Route::get('/dashboard',Dashboard::class)->name('dashboard');
+    Route::get('/dashboard', Dashboard::class)->name('dashboard');
 
     Route::get('/rooms', [RoomController::class, 'index'])->name('rooms.index');
     Route::get('/rooms/{room}', [RoomController::class, 'show'])->name('rooms.show');
@@ -23,9 +26,9 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     });
 
     Route::middleware(['role:manager'])->group(function () {
-        Route::get('/students', [StudentController::class, 'index'])->name('students.index');
-        Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');
-        Route::get('/students/{student}/edit', [StudentController::class, 'edit'])->name('students.edit');
+        Route::get('/students', [StudentList::class])->name('students.index');
+        Route::get('/students/create', StudentCreateForm::class)->name('students.create');
+        Route::get('/students/{student}/edit', StudentEditForm::class)->name('students.edit');
     });
 
     // Applications
