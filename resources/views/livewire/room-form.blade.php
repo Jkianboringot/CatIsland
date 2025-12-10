@@ -4,7 +4,7 @@
             <div class="col-lg-8">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-primary text-white">
-                        <h4 class="mb-0">{{ $isEdit ? 'Edit Room' : 'Create New Room' }}</h4>
+                        <h4 class="mb-0">Create New Room</h4>
                     </div>
                     <div class="card-body">
                         <form wire:submit.prevent="save">
@@ -14,9 +14,9 @@
                                 <input type="text" 
                                        class="form-control @error('name') is-invalid @enderror" 
                                        id="name" 
-                                       wire:model="name" 
+                                       wire:model="room.name" 
                                        placeholder="e.g., Room 101, A-Block 205">
-                                @error('name')
+                                @error('room.name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -27,14 +27,13 @@
                                 <input type="number" 
                                        class="form-control @error('max_capacity') is-invalid @enderror" 
                                        id="max_capacity" 
-                                       wire:model="max_capacity" 
+                                       wire:model="room.max_capacity" 
                                        placeholder="Enter maximum number of students"
                                        min="1"
                                        max="20">
-                                @error('max_capacity')
+                                @error('room.max_capacity')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                                <div class="form-text">Maximum capacity must be between 1 and 20 students.</div>
                             </div>
 
                             {{-- Description --}}
@@ -42,10 +41,10 @@
                                 <label for="description" class="form-label">Description</label>
                                 <textarea class="form-control @error('description') is-invalid @enderror" 
                                           id="description" 
-                                          wire:model="description" 
+                                          wire:model="room.description" 
                                           rows="4"
-                                          placeholder="Enter room description, amenities, or additional information..."></textarea>
-                                @error('description')
+                                          placeholder="Enter room description..."></textarea>
+                                @error('room.description')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -56,12 +55,11 @@
                                     <input class="form-check-input" 
                                            type="checkbox" 
                                            id="is_active" 
-                                           wire:model="is_active">
+                                           wire:model="room.is_active">
                                     <label class="form-check-label" for="is_active">
                                         Room is Active
                                     </label>
                                 </div>
-                                <div class="form-text">Inactive rooms cannot be assigned to new students.</div>
                             </div>
 
                             {{-- Action Buttons --}}
@@ -70,21 +68,12 @@
                                     <i class="bi bi-arrow-left me-2"></i>Cancel
                                 </a>
                                 <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-save me-2"></i>{{ $isEdit ? 'Update Room' : 'Create Room' }}
+                                    <i class="bi bi-save me-2"></i>Create Room
                                 </button>
                             </div>
                         </form>
                     </div>
                 </div>
-
-                {{-- Current Occupancy Warning (Edit Mode Only) --}}
-                @if($isEdit && $room->current_occupancy > 0)
-                <div class="alert alert-info mt-3">
-                    <i class="bi bi-info-circle me-2"></i>
-                    <strong>Note:</strong> This room currently has {{ $room->current_occupancy }} active student(s). 
-                    Reducing the maximum capacity below the current occupancy will require manual intervention.
-                </div>
-                @endif
             </div>
         </div>
     </div>

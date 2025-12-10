@@ -1,11 +1,4 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Room Details') }}
-        </h2>
-    </x-slot>
-
-    <div class="container py-4">
+<div class="container py-4">
         <div class="row">
             <div class="col-lg-8 mx-auto">
                 <div class="card border-0 shadow-sm">
@@ -108,4 +101,3 @@
             </div>
         </div>
     </div>
-</x-app-layout>
