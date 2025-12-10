@@ -68,10 +68,8 @@
                                 <tr>
                                     <td>
                                         <strong>{{ $room->name }}</strong>
-                                        @if($room->description)
                                         <br>
-                                        <small class="text-muted">{{ Str::limit($room->description, 50) }}</small>
-                                        @endif
+                                        <small class="text-muted">{{ Str::limit($room->description, 50)??"N/A" }}</small>
                                     </td>
                                     <td>{{ $room->max_capacity }}</td>
                                     <td>{{ $room->current_occupancy }}</td>
@@ -92,7 +90,7 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <div class="btn-group" role="group">
+                                        <div class="btn-group gap-1" role="group">
                                             <a href="{{ route('rooms.show', $room->id) }}" 
                                                class="btn btn-sm btn-info" 
                                                title="View Details">
@@ -106,10 +104,9 @@
                                             </a>
                                             <button type="button" 
                                                     class="btn btn-sm btn-danger" 
-                                                    data-bs-toggle="modal" 
-                                                    data-bs-target="#deleteModal"
-                                                    wire:click="confirmDelete({{ $room->id }})"
-                                                    title="Delete">
+                                                     wire:confirm="Are you sure you want to delete this resident?"
+                                                    wire:click="deleteRoom({{ $room->id }})"
+                                                  >
                                                 <i class="bi bi-trash"></i>
                                             </button>
                                             @endif
@@ -136,27 +133,5 @@
         </div>
     </div>
 
-    {{-- Delete Confirmation Modal --}}
-    <div class="modal fade" id="deleteModal" tabindex="-1" wire:ignore.self>
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Confirm Delete</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    Are you sure you want to delete this room? This action cannot be undone.
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" 
-                            class="btn btn-danger" 
-                            wire:click="deleteRoom" 
-                            data-bs-dismiss="modal">
-                        Delete
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+   
 </div>

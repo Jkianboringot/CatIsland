@@ -51,7 +51,6 @@ class RoomForm extends Component
         $this->validate();
 
         if ($this->isEdit) {
-            // Update existing room
             $this->room->update([
                 'name' => $this->name,
                 'max_capacity' => $this->max_capacity,
@@ -61,7 +60,6 @@ class RoomForm extends Component
 
             session()->flash('success', 'Room updated successfully!');
         } else {
-            // Create new room
             Room::create([
                 'name' => $this->name,
                 'max_capacity' => $this->max_capacity,

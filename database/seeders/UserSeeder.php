@@ -13,8 +13,8 @@ class UserSeeder extends Seeder
         // Create Manager Users
         User::create([
             'name' => 'Manager Admin',
-            'email' => 'manager@dormitory.com',
-            'password' => Hash::make('password'),
+            'email' => 'admin@gmail.com',
+            'password' => Hash::make('123'),
             'role' => 'manager',
         ]);
 
@@ -25,7 +25,6 @@ class UserSeeder extends Seeder
             'role' => 'manager',
         ]);
 
-        // Create Student Users
         $students = [
             ['name' => 'Alice Johnson', 'email' => 'alice@student.com'],
             ['name' => 'Bob Smith', 'email' => 'bob@student.com'],

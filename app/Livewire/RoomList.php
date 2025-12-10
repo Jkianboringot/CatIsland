@@ -13,7 +13,6 @@ class RoomList extends Component
     public $search = '';
     public $sortBy = 'name';
     public $sortDirection = 'asc';
-    public $deleteId = null;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -32,34 +31,26 @@ class RoomList extends Component
         }
     }
 
-    public function confirmDelete($id)
-    {
-        $this->deleteId = $id;
-    }
 
-    public function deleteRoom()
+    public function deleteRoom($id)
     {
-        if ($this->deleteId) {
-            $room = Room::find($this->deleteId);
-            
-            // Check if room has students
-            if ($room && $room->students()->where('status', 'active')->count() > 0) {
-                session()->flash('error', 'Cannot delete room with active students!');
-            } else {
-                $room->delete();
-                session()->flash('success', 'Room deleted successfully!');
-            }
-            
-            $this->deleteId = null;
+
+        $room = Room::find($id);
+
+        if ($room && $room->students()->where('status', 'active')->count() > 0) {
+            session()->flash('error', 'Cannot delete room with active students!');
+        } else {
+            $room->delete();
+            session()->flash('success', 'Room deleted successfully!');
         }
     }
 
     public function render()
     {
         $rooms = Room::query()
-            ->when($this->search, function($query) {
+            ->when($this->search, function ($query) {
                 $query->where('name', 'like', '%' . $this->search . '%')
-                      ->orWhere('description', 'like', '%' . $this->search . '%');
+                    ->orWhere('description', 'like', '%' . $this->search . '%');
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(10);
