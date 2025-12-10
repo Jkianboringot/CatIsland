@@ -12,7 +12,7 @@ $isStudent = $user && $user->isStudent();
 
             <x-new-nav-link title="Dashboard" bi_icon="bi-speedometer" route="dashboard" />
 
-            {{-- Manager Menu --}}
+            {{-- Manager Menu --}}  
             @if($isManager)
                 <x-new-nav-link-dropdown title="Room Management" bi_icon="bi-house" route="rooms*">
                     <x-new-nav-link title="Rooms" bi_icon="" route="rooms.index" />

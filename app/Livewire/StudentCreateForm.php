@@ -14,13 +14,13 @@ class StudentCreateForm extends Component
 
     public $email;
     public $password;
-
+    public $room;
     public function rules()
     {
         return [
             'student.full_name'      => 'required|string|max:255',
             'email'                  => 'required|email|unique:users,email',
-            'password'               => 'required|string|min:8',
+            'password'               => 'required|string',
             'student.contact_number'=> 'required|string|max:20',
             'student.room_id'        => 'nullable|exists:rooms,id',
             'student.stay_start'    => 'nullable|date',
@@ -33,13 +33,19 @@ class StudentCreateForm extends Component
     {
         $this->student = new Student();
         $this->student->status = 'active';
+        $this->room=Room::get();
+
     }
+
 
     public function save()
     {
-        try {
             $this->validate();
 
+        try {
+            
+            // missing 
+                // --record should not be create if room is at full capacity
             $user = User::create([
                 'name'     => $this->student->full_name,
                 'email'    => $this->email,
@@ -60,7 +66,8 @@ class StudentCreateForm extends Component
     public function render()
     {
         return view('livewire.student-create-form', [
-            'rooms' => Room::where('is_active', true)->orderBy('name')->get()
+            'rooms' =>Room::where('is_active', true)->orderBy('name')->get()
+
         ]);
     }
 }
