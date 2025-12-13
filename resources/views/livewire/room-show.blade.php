@@ -17,17 +17,6 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
-                            <h6 class="text-muted">Occupancy Rate</h6>
-                            <div class="progress" style="height: 30px;">
-                                <div class="progress-bar {{ $room->occupancy_percentage >= 90 ? 'bg-danger' : ($room->occupancy_percentage >= 70 ? 'bg-warning' : 'bg-success') }}" 
-                                     role="progressbar" 
-                                     style="width: {{ $room->occupancy_percentage }}%">
-                                    {{ $room->occupancy_percentage }}%
-                                </div>
-                            </div>
-                        </div>
-
                         @if($room->description)
                         <div class="mb-4">
                             <h6 class="text-muted">Description</h6>

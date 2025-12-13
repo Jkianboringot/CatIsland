@@ -28,7 +28,6 @@ class Dashboard extends Component
                     'name' => $room->name,
                     'max' => $room->max_capacity,
                     'current' => $room->current_occupancy,
-                    'percentage' => $room->occupancy_percentage,
                 ];
             });
 

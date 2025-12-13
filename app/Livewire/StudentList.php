@@ -35,15 +35,7 @@ class StudentList extends Component
         $this->resetPage();
     }
 
-    public function sortByField($field)
-    {
-        if ($this->sortBy === $field) {
-            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
-        } else {
-            $this->sortBy = $field;
-            $this->sortDirection = 'asc';
-        }
-    }
+    
 
 
     public function deleteStudent($id)
@@ -70,7 +62,7 @@ class StudentList extends Component
             ->when($this->statusFilter, function ($query) {
                 $query->where('status', $this->statusFilter);
             })
-            ->orderBy($this->sortBy, $this->sortDirection)
+            ->orderBy('created_at')
             ->paginate(15);
 
         $rooms = Room::orderBy('name')->get();

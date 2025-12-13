@@ -71,7 +71,6 @@
             </div>
 
             <div class="row g-4">
-                {{-- Room Occupancy Chart --}}
                 <div class="col-lg-8">
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-white">
@@ -84,23 +83,13 @@
                                     <span class="fw-medium">{{ $room['name'] }}</span>
                                     <span class="text-muted">{{ $room['current'] }}/{{ $room['max'] }}</span>
                                 </div>
-                                <div class="progress" style="height: 25px;">
-                                    <div class="progress-bar {{ $room['percentage'] >= 90 ? 'bg-danger' : ($room['percentage'] >= 70 ? 'bg-warning' : 'bg-success') }}" 
-                                         role="progressbar" 
-                                         style="width: {{ $room['percentage'] }}%"
-                                         aria-valuenow="{{ $room['percentage'] }}" 
-                                         aria-valuemin="0" 
-                                         aria-valuemax="100">
-                                        {{ $room['percentage'] }}%
-                                    </div>
-                                </div>
+                              
                             </div>
                             @endforeach
                         </div>
                     </div>
                 </div>
 
-                {{-- Recent Applications --}}
                 <div class="col-lg-4">
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-white">
@@ -133,7 +122,6 @@
                 </div>
             </div>
 
-            {{-- Expiring Stays --}}
             @if($expiringStudents->count() > 0)
             <div class="row g-4 mt-2">
                 <div class="col-12">
@@ -175,12 +163,10 @@
             @endif
         </div>
     @else
-        {{-- Student Dashboard --}}
         <div class="container py-4">
             <h2 class="mb-4">Student Dashboard</h2>
             
             @if($student && $student->status === 'active')
-                {{-- Active Student View --}}
                 <div class="row g-4">
                     <div class="col-lg-6">
                         <div class="card border-0 shadow-sm">
@@ -231,11 +217,7 @@
                                 <div class="mb-3">
                                     <p class="text-muted mb-1">Available Space</p>
                                     <div class="progress" style="height: 25px;">
-                                        <div class="progress-bar {{ $student->room->occupancy_percentage >= 90 ? 'bg-danger' : 'bg-success' }}" 
-                                             role="progressbar" 
-                                             style="width: {{ $student->room->occupancy_percentage }}%">
-                                            {{ $student->room->occupancy_percentage }}% Full
-                                        </div>
+                                      
                                     </div>
                                 </div>
                                 
@@ -250,7 +232,6 @@
                     </div>
                 </div>
             @elseif($latestApplication && $latestApplication->status === 'pending')
-                {{-- Pending Application --}}
                 <div class="alert alert-warning">
                     <i class="bi bi-clock-history me-2"></i>
                     Your application is currently <strong>pending review</strong>. You will be notified once a manager processes your request.

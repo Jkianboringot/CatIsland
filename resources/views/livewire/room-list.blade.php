@@ -40,25 +40,18 @@
                     <table class="table table-hover table-striped">
                         <thead class="table-light">
                             <tr>
-                                <th wire:click="sortByField('name')" style="cursor: pointer;">
+                                <th >
                                     Room Name/Number
-                                    @if($sortBy === 'name')
-                                        <i class="bi bi-arrow-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
-                                    @endif
+                                    
                                 </th>
-                                <th wire:click="sortByField('max_capacity')" style="cursor: pointer;">
+                                <th >
                                     Max Capacity
-                                    @if($sortBy === 'max_capacity')
-                                        <i class="bi bi-arrow-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
-                                    @endif
+                                   
                                 </th>
-                                <th wire:click="sortByField('current_occupancy')" style="cursor: pointer;">
+                                <th >
                                     Current Occupancy
-                                    @if($sortBy === 'current_occupancy')
-                                        <i class="bi bi-arrow-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
-                                    @endif
+                                   
                                 </th>
-                                <th>Occupancy Rate</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -73,15 +66,7 @@
                                     </td>
                                     <td>{{ $room->max_capacity }}</td>
                                     <td>{{ $room->current_occupancy }}</td>
-                                    <td>
-                                        <div class="progress" style="height: 20px;">
-                                            <div class="progress-bar {{ $room->occupancy_percentage >= 90 ? 'bg-danger' : ($room->occupancy_percentage >= 70 ? 'bg-warning' : 'bg-success') }}" 
-                                                 role="progressbar" 
-                                                 style="width: {{ $room->occupancy_percentage }}%">
-                                                {{ $room->occupancy_percentage }}%
-                                            </div>
-                                        </div>
-                                    </td>
+                                   
                                     <td>
                                         @if($room->is_active)
                                             <span class="badge bg-success">Active</span>

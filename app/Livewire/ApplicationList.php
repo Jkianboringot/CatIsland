@@ -14,7 +14,6 @@ class ApplicationList extends Component
     public $search = '';
     public $statusFilter = 'pending';
     public $sortBy = 'created_at';
-    public $sortDirection = 'desc';
     
     // For approval modal
     public $approvingId = null;
@@ -35,16 +34,6 @@ class ApplicationList extends Component
     public function updatingStatusFilter()
     {
         $this->resetPage();
-    }
-
-    public function sortByField($field)
-    {
-        if ($this->sortBy === $field) {
-            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
-        } else {
-            $this->sortBy = $field;
-            $this->sortDirection = 'asc';
-        }
     }
 
     public function openApproveModal($id)
@@ -108,7 +97,7 @@ class ApplicationList extends Component
             ->when($this->statusFilter, function($query) {
                 $query->where('status', $this->statusFilter);
             })
-            ->orderBy($this->sortBy, $this->sortDirection)
+            ->orderBy('created_at')
             ->paginate(15);
 
         $rooms = Room::where('is_active', true)

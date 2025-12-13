@@ -21,15 +21,7 @@ class RoomList extends Component
         $this->resetPage();
     }
 
-    public function sortByField($field)
-    {
-        if ($this->sortBy === $field) {
-            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
-        } else {
-            $this->sortBy = $field;
-            $this->sortDirection = 'asc';
-        }
-    }
+ 
 
 
     public function deleteRoom($id)
@@ -52,7 +44,7 @@ class RoomList extends Component
                 $query->where('name', 'like', '%' . $this->search . '%')
                     ->orWhere('description', 'like', '%' . $this->search . '%');
             })
-            ->orderBy($this->sortBy, $this->sortDirection)
+            ->orderBy('created_at')
             ->paginate(10);
 
         return view('livewire.room-list', [

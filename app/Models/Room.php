@@ -32,7 +32,6 @@ class Room extends Model
         return $this->hasMany(Application::class);
     }
 
-    // Helper methods
     public function hasAvailableSpace(): bool
     {
         return $this->current_occupancy < $this->max_capacity;
@@ -43,12 +42,7 @@ class Room extends Model
         return $this->max_capacity - $this->current_occupancy;
     }
 
-    public function getOccupancyPercentageAttribute(): float
-    {
-        if ($this->max_capacity == 0) return 0;
-        return round(($this->current_occupancy / $this->max_capacity) * 100, 2);
-    }
-
+   
     // Update occupancy when students are added/removed
     public function updateOccupancy(): void
     {

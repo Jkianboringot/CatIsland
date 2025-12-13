@@ -43,21 +43,17 @@
                     <table class="table table-hover table-striped">
                         <thead class="table-light">
                             <tr>
-                                <th wire:click="sortByField('created_at')" style="cursor: pointer;">
+                                <th >
                                     Applied Date
-                                    @if($sortBy === 'created_at')
-                                        <i class="bi bi-arrow-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
-                                    @endif
+                                   
                                 </th>
                                 <th>Applicant</th>
                                 <th>Preferred Room</th>
                                 <th>Preferred Dates</th>
                                 <th>Reason</th>
-                                <th wire:click="sortByField('status')" style="cursor: pointer;">
+                                <th >
                                     Status
-                                    @if($sortBy === 'status')
-                                        <i class="bi bi-arrow-{{ $sortDirection === 'asc' ? 'up' : 'down' }}"></i>
-                                    @endif
+                                  
                                 </th>
                                 <th>Actions</th>
                             </tr>
