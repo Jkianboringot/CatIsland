@@ -288,13 +288,7 @@
                     @endif
                 </div>
                 
-                @if($canApply)
-                <div class="text-center">
-                    <a href="{{ route('applications.create') }}" class="btn btn-primary">
-                        <i class="bi bi-file-earmark-plus me-2"></i>Submit New Application
-                    </a>
-                </div>
-                @endif
+               
             @else
                 {{-- No Application --}}
                 <div class="text-center py-5">

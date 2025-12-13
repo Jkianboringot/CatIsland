@@ -17,12 +17,10 @@ class Dashboard extends Component
         $totalStudents = Student::where('status', 'active')->count();
         $totalApplications = Application::where('status', 'pending')->count();
 
-        // Calculate total capacity and occupancy
         $totalCapacity = Room::sum('max_capacity');
         $totalOccupancy = Room::sum('current_occupancy');
         $occupancyRate = $totalCapacity > 0 ? round(($totalOccupancy / $totalCapacity) * 100, 2) : 0;
 
-        // Get rooms with occupancy data for chart
         $roomsData = Room::select('name', 'max_capacity', 'current_occupancy')
             ->get()
             ->map(function ($room) {
@@ -34,14 +32,12 @@ class Dashboard extends Component
                 ];
             });
 
-        // Recent applications
         $recentApplications = Application::with(['user', 'room'])
             ->where('status', 'pending')
             ->latest()
             ->take(5)
             ->get();
 
-        // Students with expiring stays (within 30 days)
         $expiringStudents = Student::with(['user', 'room'])
             ->where('status', 'active')
             ->whereNotNull('stay_end')
@@ -66,7 +62,6 @@ class Dashboard extends Component
     private function renderStudentDashboard()
     {
         $user = Auth::user();
-
         $student = Student::where('user_id', $user->id)->first();
         $latestApplication = Application::where('user_id', $user->id)
             ->latest()

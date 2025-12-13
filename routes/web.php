@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ApplicationController;
+use App\Livewire\ApplicationCreateForm;
+use App\Livewire\ApplicationList;
 use App\Livewire\Dashboard;
 use App\Livewire\RoomCreateForm;
 use App\Livewire\RoomEditForm;
@@ -35,12 +37,9 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         Route::get('/students/{student}/edit', StudentEditForm::class)->name('students.edit');
     });
 
-    // Applications
-    Route::middleware(['role:student'])->group(function () {
-        Route::get('/applications/create', [ApplicationController::class, 'create'])->name('applications.create');
-    });
+        Route::get('/applications/create', ApplicationCreateForm::class)->name('applications.create');
 
     Route::middleware(['role:manager'])->group(function () {
-        Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
+        Route::get('/applications', ApplicationList::class)->name('applications.index');
     });
 });

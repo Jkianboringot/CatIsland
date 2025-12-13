@@ -7,7 +7,6 @@ use App\Models\Room;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 
-class ApplicationForm extends Component
 {
     public $room_id = '';
     public $reason = '';

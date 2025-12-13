@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Barangay System') }}</title>
+    <title>{{ config('app.name', 'Dormitory System') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -22,7 +22,7 @@
         integrity="sha256-Qsx5lrStHZyR9REqhUF8iQt73X06c8LGIUPzpOhwRrI=" crossorigin="anonymous">
     <!--end::Third Party Plugin(Bootstrap Icons)--><!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ asset('admin-lte/css/adminlte.css') }}">
-    <link rel="icon" href="{{ asset('admin-lte/assets/img/ego-profile.jpg') }}" type="image/jpeg">
+    <link rel="icon" href="{{ asset('admin-lte/assets/img/AdminLTELogo.png') }}" type="image/jpeg">
 
     <!--end::Required Plugin(AdminLTE)--><!-- apexcharts -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
@@ -45,9 +45,9 @@
             <div class="sidebar-brand text-inv-primary"> <!--begin::Brand Link-->
                 <a href="/" class="brand-link">
                     <!--begin::Brand Image-->
-                    <img src="{{ asset('admin-lte/assets/img/ego-profile.jpg') }}" alt="Ego"
+                    <img src="{{ asset('admin-lte/assets/img/AdminLTELogo.png') }}" alt="DS"
                         class="brand-image opacity-75 shadow"> <!--end::Brand Image--> <!--begin::Brand Text--> <span
-                        class="brand-text fw-light ">{{ env('APP_NAME', 'Ego Ent Inventory') }}</span> <!--end::Brand Text--> </a>
+                        class="brand-text fw-light ">{{ env('APP_NAME', 'Dormitory System') }}</span> <!--end::Brand Text--> </a>
                 <!--end::Brand Link-->
             </div> <!--end::Sidebar Brand--> <!--begin::Sidebar Wrapper-->
             <x-sidebar-navigation />
