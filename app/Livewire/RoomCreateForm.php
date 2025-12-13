@@ -15,10 +15,10 @@ class RoomCreateForm extends Component
         $roomId = $this->room ? $this->room->id : null;
 
         return [
-            'name' => ['required', 'string', 'max:255', 'unique:rooms,name,' . $roomId],
-            'max_capacity' => ['required', 'integer', 'min:1', 'max:20'],
-            'description' => ['nullable', 'string', 'max:1000'],
-            'is_active' => ['boolean'],
+            'room.name' => ['required', 'string', 'max:255', 'unique:rooms,name,' . $roomId],
+            'room.max_capacity' => ['required', 'integer', 'min:1', 'max:20'],
+            'room.description' => ['nullable', 'string', 'max:1000'],
+            'room.is_active' => ['boolean'],
         ];
     }
 
