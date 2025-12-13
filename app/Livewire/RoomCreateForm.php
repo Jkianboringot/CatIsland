@@ -50,6 +50,6 @@ class RoomCreateForm extends Component
 
     public function render()
     {
-        return view('livewire.room-form');
+        return view('livewire.room-create-form');
     }
 }
