@@ -44,7 +44,7 @@ class RoomList extends Component
                 $query->where('name', 'like', '%' . $this->search . '%')
                     ->orWhere('description', 'like', '%' . $this->search . '%');
             })
-            ->orderBy('created_at')
+            ->latest()
             ->paginate(10);
 
         return view('livewire.room-list', [

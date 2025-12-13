@@ -18,7 +18,7 @@ class RoomCreateForm extends Component
             'room.name' => ['required', 'string', 'max:255', 'unique:rooms,name,' . $roomId],
             'room.max_capacity' => ['required', 'integer', 'min:1', 'max:20'],
             'room.description' => ['nullable', 'string', 'max:1000'],
-            'room.is_active' => ['boolean'],
+            'is_active' => ['boolean'],
         ];
     }
 
@@ -37,8 +37,10 @@ class RoomCreateForm extends Component
 
     public function save()
     {
-        $this->validate();
         try {
+        $this->validate();
+
+            $this->room->is_active=$this->is_active;
             $this->room->save();
 
             session()->flash('success', 'Room created successfully!');

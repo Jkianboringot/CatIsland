@@ -55,7 +55,7 @@
                                     <input class="form-check-input" 
                                            type="checkbox" 
                                            id="is_active" 
-                                           wire:model="room.is_active">
+                                           wire:model="is_active">
                                     <label class="form-check-label" for="is_active">
                                         Room is Active
                                     </label>
