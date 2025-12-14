@@ -9,7 +9,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="icon" href="{{ asset('admin-lte/assets/img/ego-profile.jpg') }}" type="image/jpeg">
+        <link rel="icon" href="{{ asset('admin-lte/assets/img/AdminLTELogo.png') }}" type="image/jpeg">
 
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 

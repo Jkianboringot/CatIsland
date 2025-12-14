@@ -26,14 +26,7 @@
         <div class="card border-0 shadow-sm">
             <div class="card-body">
                 {{-- Search Bar --}}
-                <div class="row mb-3">
-                    <div class="col-md-6">
-                        <input type="text" 
-                               wire:model.live="search" 
-                               class="form-control" 
-                               placeholder="Search rooms...">
-                    </div>
-                </div>
+              
 
                 {{-- Table --}}
                 <div class="table-responsive">

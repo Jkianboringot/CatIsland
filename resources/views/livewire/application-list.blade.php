@@ -20,25 +20,8 @@
 
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-                {{-- Filters --}}
-                <div class="row mb-3">
-                    <div class="col-md-6">
-                        <input type="text" 
-                               wire:model.live="search" 
-                               class="form-control" 
-                               placeholder="Search by applicant name or email...">
-                    </div>
-                    <div class="col-md-3">
-                        <select wire:model.live="statusFilter" class="form-select">
-                            <option value="">All Statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="approved">Approved</option>
-                            <option value="rejected">Rejected</option>
-                        </select>
-                    </div>
-                </div>
+                
 
-                {{-- Table --}}
                 <div class="table-responsive">
                     <table class="table table-hover table-striped">
                         <thead class="table-light">
@@ -135,7 +118,6 @@
                                     </td>
                                 </tr>
 
-                                {{-- Reason Modal --}}
                                 <div class="modal fade" id="reasonModal{{ $application->id }}" tabindex="-1">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
@@ -152,7 +134,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Notes Modal --}}
                                 @if($application->manager_notes)
                                 <div class="modal fade" id="notesModal{{ $application->id }}" tabindex="-1">
                                     <div class="modal-dialog">
@@ -180,7 +161,6 @@
                     </table>
                 </div>
 
-                {{-- Pagination --}}
                 <div class="mt-3">
                     {{ $applications->links() }}
                 </div>
@@ -188,7 +168,6 @@
         </div>
     </div>
 
-    {{-- Approve Modal --}}
     <div class="modal fade" id="approveModal" tabindex="-1" wire:ignore.self>
         <div class="modal-dialog">
             <div class="modal-content">
@@ -243,7 +222,6 @@
         </div>
     </div>
 
-    {{-- Reject Modal --}}
     <div class="modal fade" id="rejectModal" tabindex="-1" wire:ignore.self>
         <div class="modal-dialog">
             <div class="modal-content">

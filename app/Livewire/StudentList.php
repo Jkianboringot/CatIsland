@@ -11,29 +11,11 @@ class StudentList extends Component
 {
     use WithPagination;
 
-    public $search = '';
-    public $roomFilter = '';
-    public $statusFilter = '';
-    public $sortBy = 'full_name';
-    public $sortDirection = 'asc';
     public $deleteId = null;
 
     protected $paginationTheme = 'bootstrap';
 
-    public function updatingSearch()
-    {
-        $this->resetPage();
-    }
 
-    public function updatingRoomFilter()
-    {
-        $this->resetPage();
-    }
-
-    public function updatingStatusFilter()
-    {
-        $this->resetPage();
-    }
 
     
 
@@ -49,20 +31,7 @@ class StudentList extends Component
     public function render()
     {
         $students = Student::with(['user', 'room'])
-            ->when($this->search, function ($query) {
-                $query->where('full_name', 'like', '%' . $this->search . '%')
-                    ->orWhere('contact_number', 'like', '%' . $this->search . '%')
-                    ->orWhereHas('user', function ($q) {
-                        $q->where('email', 'like', '%' . $this->search . '%');
-                    });
-            })
-            ->when($this->roomFilter, function ($query) {
-                $query->where('room_id', $this->roomFilter);
-            })
-            ->when($this->statusFilter, function ($query) {
-                $query->where('status', $this->statusFilter);
-            })
-            ->orderBy('created_at')
+        ->orderBy('created_at')
             ->paginate(15);
 
         $rooms = Room::orderBy('name')->get();

@@ -10,17 +10,11 @@ class RoomList extends Component
 {
     use WithPagination;
 
-    public $search = '';
     public $sortBy = 'name';
-    public $sortDirection = 'asc';
 
     protected $paginationTheme = 'bootstrap';
 
-    public function updatingSearch()
-    {
-        $this->resetPage();
-    }
-
+   
  
 
 
@@ -39,12 +33,8 @@ class RoomList extends Component
 
     public function render()
     {
-        $rooms = Room::query()
-            ->when($this->search, function ($query) {
-                $query->where('name', 'like', '%' . $this->search . '%')
-                    ->orWhere('description', 'like', '%' . $this->search . '%');
-            })
-            ->latest()
+        $rooms = Room::
+            latest()
             ->paginate(10);
 
         return view('livewire.room-list', [
