@@ -22,29 +22,10 @@ class UserSeeder extends Seeder
             'name' => 'John Manager',
             'email' => 'john.manager@dormitory.com',
             'password' => Hash::make('password'),
-            'role' => 'manager',
+            'role' => 'student',
         ]);
 
-        $students = [
-            ['name' => 'Alice Johnson', 'email' => 'alice@student.com'],
-            ['name' => 'Bob Smith', 'email' => 'bob@student.com'],
-            ['name' => 'Charlie Brown', 'email' => 'charlie@student.com'],
-            ['name' => 'Diana Prince', 'email' => 'diana@student.com'],
-            ['name' => 'Ethan Hunt', 'email' => 'ethan@student.com'],
-            ['name' => 'Fiona Green', 'email' => 'fiona@student.com'],
-            ['name' => 'George Miller', 'email' => 'george@student.com'],
-            ['name' => 'Hannah White', 'email' => 'hannah@student.com'],
-            ['name' => 'Ian Black', 'email' => 'ian@student.com'],
-            ['name' => 'Julia Roberts', 'email' => 'julia@student.com'],
-        ];
 
-        foreach ($students as $student) {
-            User::create([
-                'name' => $student['name'],
-                'email' => $student['email'],
-                'password' => Hash::make('password'),
-                'role' => 'student',
-            ]);
-        }
+       
     }
 }
