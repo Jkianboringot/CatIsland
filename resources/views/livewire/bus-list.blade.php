@@ -54,7 +54,7 @@
                                     <strong>{{ $b->location }}</strong>
                                 </td>
                                 <td>{{ $b->max_occupants }}</td>
-                                <td>{{ $b->current_occupants }}</td>
+                                <td>{{ $b->current_occupants??'0' }}</td>
 
                                 <td>
                                     @if($b->is_fully_book)

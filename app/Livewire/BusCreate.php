@@ -12,21 +12,21 @@ class BusCreate extends Component
     public function rules(){
         return [
             'bus.max_occupants'=>'required|int',
-            'bus.current_occupants'=>'required|int',
-            'bus.description'=>'nullable',
             'bus.location'=>'required|string',
         ];
     }
 
+    public function mount(){
+        $this->bus= new Bus();
+
+    }
+
     public function save(){
-        $this->validate();
         try {
-
-
-
+        $this->validate();
             $this->bus->save();
                session()->flash('success', 'Created successfully!');
-            return redirect()->route('bus.index');
+            return redirect()->route('buses.index');
         } catch (\Throwable $th) {
                 $this->addError('general', 'Something went wrong.'.$th->getMessage());
 

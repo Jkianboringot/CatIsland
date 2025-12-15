@@ -27,7 +27,7 @@
                                        wire:model="bus.max_occupants" 
                                        placeholder="Enter maximum number of students"
                                        min="1"
-                                       max="20">
+                                       >
                                 @error('bus.max_occupants')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -39,8 +39,9 @@
                                 <a href="{{ route('buses.index') }}" class="btn btn-secondary">
                                     <i class="bi bi-arrow-left me-2"></i>Cancel
                                 </a>
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-save me-2"></i>Create Room
+                                <button type="submit" class="btn btn-primary"
+                                wire:click="save">
+                                    <i class="bi bi-save me-2"></i>Create Bus
                                 </button>
                             </div>
                         </form>

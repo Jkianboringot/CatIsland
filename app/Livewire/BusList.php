@@ -7,6 +7,10 @@ use Livewire\Component;
 
 class BusList extends Component
 {
+    public function delete($id){
+        $b=Bus::findOrFail($id);
+        $b->delete();
+    }
     public function render()
     {
         return view('livewire.bus-list',

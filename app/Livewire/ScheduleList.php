@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Bus;
 use App\Models\Schedule;
 use Livewire\Component;
 
@@ -19,6 +20,7 @@ class ScheduleList extends Component
     public function render()
     {
         return view('livewire.schedule-list',
-        ['schedules'=>Schedule::all()]);
+        ['schedules'=>Schedule::all()]
+    );
     }
 }
