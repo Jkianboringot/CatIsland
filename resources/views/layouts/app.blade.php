@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Dormitory System') }}</title>
+    <title>{{ config('app.name', 'CatIsland') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -47,7 +47,7 @@
                     <!--begin::Brand Image-->
                     <img src="{{ asset('admin-lte/assets/img/AdminLTELogo.png') }}" alt="DS"
                         class="brand-image opacity-75 shadow"> <!--end::Brand Image--> <!--begin::Brand Text--> <span
-                        class="brand-text fw-light ">{{ env('APP_NAME', 'Dormitory System') }}</span> <!--end::Brand Text--> </a>
+                        class="brand-text fw-light ">{{ env('APP_NAME', 'CatIsland') }}</span> <!--end::Brand Text--> </a>
                 <!--end::Brand Link-->
             </div> <!--end::Sidebar Brand--> <!--begin::Sidebar Wrapper-->
             <x-sidebar-navigation />
