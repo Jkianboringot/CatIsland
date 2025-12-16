@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('buses', function (Blueprint $table) {
             $table->id();
             $table->integer('max_occupants');
-            $table->integer('current_occupants')->nullable();
             $table->boolean('is_fully_book')->default(false)->nullable();
             $table->string('location')->unique();
             $table->timestamps();

@@ -28,8 +28,9 @@ class ScheduleCreate extends Component
 
     public function save()
     {
-        try {
+
         $this->validate();
+        try {
             $this->schedule->user_id=auth()->id();
             $this->schedule->save();
 

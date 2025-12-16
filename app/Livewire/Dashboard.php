@@ -8,7 +8,7 @@ use Livewire\Component;
 
 class Dashboard extends Component
 {
-
+ public $search = '';
     public function delete($id)
     {
         $bus = Bus::findOrFail($id);
@@ -19,11 +19,8 @@ class Dashboard extends Component
     public function render()
     {
 
-        return view(
-            'livewire.dashboard',
-            [
-                'bus' => Bus::where('is_fully_book', false)
-            ]
-        );
+        return view('livewire.dashboard', [
+            'bus' => Bus::where('location', 'like', '%' . $this->search . '%')->limit(5)->get()
+        ]);
     }
 }

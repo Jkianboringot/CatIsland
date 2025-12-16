@@ -8,10 +8,10 @@ class Schedule extends Model
 {
     
     public function user(){
-        return $this->hasMany(User::class);
+        return $this->belongsTo(User::class);
     }
 
     public function bus(){
-        return $this->hasMany(Bus::class);
+        return $this->belongsTo(Bus::class);
     }
 }

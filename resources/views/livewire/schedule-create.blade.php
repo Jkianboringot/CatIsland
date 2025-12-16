@@ -11,36 +11,39 @@
                             <div class="mb-3">
                                 <div class="form-group">
                                     <label for=""></label>
-                                    <select class="form-select" name="" id="" wire:model="bus_id">
+                                    <select class="form-select" name="" id="" wire:model.live="schedule.bus_id">
                                         <option selected>Select one</option>
                                         @foreach($bus as $b)
 
                                         <option value="{{ $b->id }}">{{ $b->location }}</option>
                                         @endforeach
+                                        @error('schedule.bus_id')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
                                     </select>
+
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <label for="max_occupants" class="form-label">Select Set Number<span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="seat_number" 
-                                       wire:model="schedules.seat_number" 
-                                       placeholder="Enter Set Number"
-                                    >
-                                @error('schedules.seat_number')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                <input type="text"
+                                    class="form-control"
+                                    id="seat_number"
+                                    wire:model="schedule.seat_number"
+                                    placeholder="Enter Set Number">
+                                @error('schedule.seat_number')
+                                <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
 
-                          
+
 
                             <div class="d-flex justify-content-between">
                                 <a href="{{ route('schedules.index') }}" class="btn btn-secondary">
                                     <i class="bi bi-arrow-left me-2"></i>Cancel
                                 </a>
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn btn-primary"
+                                    wire:click="save">
                                     <i class="bi bi-save me-2"></i>Create Schedule
                                 </button>
                             </div>

@@ -17,14 +17,17 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-    public function bus()
+    // public function bus()
+    // {
+    //     return $this->hasOneMany(Bus::class);
+    // }
+
+    public function schedule()
     {
-        return $this->hasOne(Student::class);
+        return $this->hasMany(Schedule::class);
     }
 
 
-
-    // Helper methods
     public function isManager(): bool
     {
         return $this->role === 'manager';

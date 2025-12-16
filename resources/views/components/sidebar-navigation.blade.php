@@ -19,9 +19,9 @@ $isStudent = $user && $user->isStudent();
                 <x-new-nav-link title="Create Bus" bi_icon="" route="buses.create" />
             </x-new-nav-link-dropdown>
 
-            <x-new-nav-link-dropdown title="Schedule Management" bi_icon="bi-people" route="schedules*">
-                <x-new-nav-link title="Schedule" bi_icon="" route="schedules.index" />
-                <x-new-nav-link title="Create Schedule" bi_icon="" route="schedules.create" />
+            <x-new-nav-link-dropdown title="Booking Management" bi_icon="bi-people" route="schedules*">
+                <x-new-nav-link title="Booking" bi_icon="" route="schedules.index" />
+                <x-new-nav-link title="Create Booking" bi_icon="" route="schedules.create" />
             </x-new-nav-link-dropdown>
 
 

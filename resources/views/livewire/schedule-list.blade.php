@@ -38,6 +38,7 @@
                                 </th>
                                 <th>Book by</th>
                                 <th>Bus</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>

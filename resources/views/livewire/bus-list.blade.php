@@ -58,9 +58,9 @@
 
                                 <td>
                                     @if($b->is_fully_book)
-                                    <span class="badge bg-success">Active</span>
+                                    <span class="badge bg-warning">Book</span>
                                     @else
-                                    <span class="badge bg-secondary">Inactive</span>
+                                    <span class="badge bg-success">Open</span>
                                     @endif
                                 </td>
                                 <td>
