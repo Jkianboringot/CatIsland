@@ -9,7 +9,7 @@ use Livewire\Component;
 class ScheduleCreate extends Component
 {
 
-     public Schedule $schedule;
+    public Schedule $schedule;
 
     protected function rules()
     {
@@ -26,12 +26,26 @@ class ScheduleCreate extends Component
         $this->schedule = new Schedule();
     }
 
+    public function isFull()
+    {
+        $bus = Bus::findOrFail($this->schedule->bus_id);
+
+
+        if ($bus->is_fully_book) {
+            return true;
+        }
+        return false;
+    }
     public function save()
     {
 
         $this->validate();
         try {
-            $this->schedule->user_id=auth()->id();
+            if ($this->isFull()) {
+                session()->flash('error', 'Fully Book');
+                return redirect()->route('schedules.index');
+            }
+            $this->schedule->user_id = auth()->id();
             $this->schedule->save();
 
             session()->flash('success', 'Created successfully!');
@@ -41,12 +55,12 @@ class ScheduleCreate extends Component
         }
     }
 
-    
+
     public function render()
     {
-        return view('livewire.schedule-create',[
-            
-        'bus'=>Bus::all()
+        return view('livewire.schedule-create', [
+
+            'bus' => Bus::all()
         ]);
     }
 }
