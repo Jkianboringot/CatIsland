@@ -80,7 +80,7 @@
                             <tr>
                                 <td colspan="6" class="text-center py-4">
                                     <i class="bi bi-inbox display-4 text-muted"></i>
-                                    <p class="text-muted mt-2">No rooms found</p>
+                                    <p class="text-muted mt-2">No Bus found</p>
                                 </td>
                             </tr>
                             @endforelse

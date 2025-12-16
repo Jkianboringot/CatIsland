@@ -35,5 +35,6 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
 
 
     Route::get('/schedules', ScheduleList::class)->name('schedules.index');
-    Route::get('/schedules/create', ScheduleCreate::class)->name('schedules.create');
+   Route::get('/schedules/create/{bus_id?}', ScheduleCreate::class)->name('schedules.create');
+
 });

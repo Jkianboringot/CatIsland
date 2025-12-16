@@ -4,7 +4,7 @@
             <div class="col-lg-8">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-primary text-white">
-                        <h4 class="mb-0">Create New Schedule</h4>
+                        <h4 class="mb-0">Create New Booking</h4>
                     </div>
                     <div class="card-body">
                         <form wire:submit.prevent="save">
@@ -44,7 +44,7 @@
                                 </a>
                                 <button type="submit" class="btn btn-primary"
                                     wire:click="save">
-                                    <i class="bi bi-save me-2"></i>Create Schedule
+                                    <i class="bi bi-save me-2"></i>Create Booking
                                 </button>
                             </div>
                         </form>

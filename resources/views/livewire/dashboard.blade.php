@@ -1,9 +1,8 @@
 <div>
     <div class="container-fluid py-4">
 
-        <!-- Header -->
         <div class="mb-4">
-            <h2 class="mb-1">Bus Overview</h2>
+            <h2 class="mb-1">CatIsland Overview</h2>
             <div class="text-muted small">
                 <i class="bi bi-person-circle me-1"></i>
                 {{ auth()->user()->name }}
@@ -14,7 +13,6 @@
             </div>
         </div>
 
-        <!-- Search -->
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-body">
                 <label class="form-label mb-1">Search Bus Location</label>
@@ -27,7 +25,6 @@
             </div>
         </div>
 
-        <!-- Table -->
         <div class="card border-0 shadow">
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -41,7 +38,7 @@
                         </thead>
                         <tbody>
                             @forelse($bus as $b)
-                                <tr>
+                               <tr style="cursor:pointer" onclick="window.location='{{ route('schedules.create', ['bus_id' => $b->id]) }}'">
                                     <td>
                                         <strong>{{ $b->location }}</strong>
                                     </td>

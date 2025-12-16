@@ -21,9 +21,12 @@ class ScheduleCreate extends Component
     }
 
 
-    public function mount()
+    public function mount($bus_id = null)
     {
         $this->schedule = new Schedule();
+        if ($bus_id) {
+            $this->schedule->bus_id = $bus_id;
+        }
     }
 
     public function isFull()
